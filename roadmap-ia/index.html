@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap Engenheiro de IA</title>
+<meta name="claude:search" content="Roadmap de estudos para engenharia de IA em oito fases, de fundamentos de software até colocar agentes em produção, com projetos práticos entre as fases. Desenhado como uma linha de metrô: cada fase é uma estação com tópicos para marcar como estudados e uma barra de progresso. Também chamado trilha de aprendizado, plano de estudos ou mapa de carreira em IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study plan someone follows for months
+   IDEA a transit line map: each phase is a station, projects are transfer stops
+   PICTURE the full line across the green band, stations filling as topics are checked
+   COLOUR deep green ground, white, lime-white, coral for projects
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: title + progress, then line across full width; phone: line wraps 4x2; below, one station per row with the route running down the left */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#0f1f1b,#e8f1ee);--mut:light-dark(#4d5f5a,#9db2ac);--line:light-dark(#dfe7e4,#22342f);--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f6,#11221e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+h1{font-size:clamp(32px,5vw,52px);text-wrap:balance;max-width:16ch}
+.lead{color:var(--lime);margin:14px 0 0;max-width:60ch}
+.prog{min-width:220px}
+.pnum{font:700 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.pbar{height:10px;background:rgba(255,255,255,.18);border-radius:5px;margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--lime);width:0;transition:width .4s}
+.plab{font-size:14px;color:#cfe3dc;margin-top:6px}
+.route{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:clamp(32px,5vw,56px)}
+.route::before{content:"";position:absolute;left:6.25%;right:6.25%;top:31px;height:8px;border-radius:4px;background:rgba(255,255,255,.22)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;text-decoration:none;padding:0 4px 8px}
+.dot{width:70px;height:70px;border-radius:50%;background:var(--g);border:6px solid #fff;display:grid;place-items:center;font:700 22px "Inter Tight",sans-serif;position:relative;z-index:1;background-image:conic-gradient(var(--lime) var(--p,0%),transparent 0);transition:transform .2s}
+.dot span{width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.st:hover .dot,.st:focus-visible .dot{transform:scale(1.08)}
+.st:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:8px}
+.sn{font:600 15px/1.25 Inter,sans-serif;margin-top:12px}
+.proj{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--coral);color:#2a0b05;border-radius:12px;padding:2px 9px;white-space:nowrap}
+@media(max-width:760px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.route::before{display:none}.dot{width:58px;height:58px;font-size:19px}.dot span{width:36px;height:36px}}
+.list{position:relative;max-width:1240px;margin:0 auto}
+.ph{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 20px;position:relative;padding-bottom:36px}
+.ph::before{content:"";position:absolute;left:34px;top:8px;bottom:0;width:8px;background:var(--g);opacity:.9}
+.ph:last-child::before{display:none}
+.mk{width:76px;height:76px;border-radius:50%;background:var(--bg);border:8px solid var(--g);display:grid;place-items:center;font:700 24px "Inter Tight",sans-serif;position:relative;z-index:1}
+.ph.done .mk{background:var(--g);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding-top:6px}
+.body h2{font-size:clamp(24px,3vw,32px);grid-column:1/-1}
+.tag{font-size:14px;color:var(--mut);font-weight:500;grid-column:1/-1;margin-top:-10px}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--g);border-radius:6px;display:grid;place-items:center;cursor:pointer;margin:0}
+:root[data-theme=dark] input[type=checkbox]{border-color:#5fa894}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=checkbox]{border-color:#5fa894}}
+input:checked{background:var(--g);border-color:var(--g)}
+input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input:checked+span{color:var(--mut);text-decoration:line-through}
+.pj{background:var(--card);border-left:6px solid var(--coral);border-radius:0 10px 10px 0;padding:16px 18px;align-self:start}
+.pj b{display:block;font-size:13px;color:var(--coral);font-weight:600}
+.pj h3{font-size:20px;margin:4px 0 8px}
+.pj p{margin:0;font-size:15px;color:var(--mut)}
+.pj label{border:0;min-height:auto;margin-top:12px;font-size:15px;font-weight:500}
+.empty{color:var(--mut);font-size:15px;align-self:start;padding-top:8px}
+@media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:52px minmax(0,1fr);gap:0 14px}.mk{width:52px;height:52px;border-width:6px;font-size:18px}.ph::before{left:23px;width:6px}}
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--g);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--g);color:#fff}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Roadmap para Engenheiro de IA</h1>
+        <p class="lead">Oito fases, dos fundamentos de software até agentes em produção, com um projeto prático entre elas. Marque cada tópico conforme estudar.</p>
+      </div>
+      <div class="prog" aria-live="polite">
+        <div class="pnum" id="pnum">0%</div>
+        <div class="pbar"><i id="pbar"></i></div>
+        <div class="plab" id="plab">0 de 0 itens concluídos</div>
+      </div>
+    </div>
+    <nav class="route" id="route" aria-label="Fases"></nav>
+  </div>
+</header>
+<main class="band">
+  <div class="list" id="list"></div>
+</main>
+<footer class="band foot">
+  <div class="wrap">
+    <span>Anotações soltas no quadro original: “Vagas” (perto da Fase 5) e “No-Code (?)”. O Projeto 2 não aparecia no print; o da Fase 3 é uma sugestão.</span>
+    <button id="reset" type="button">Limpar marcações</button>
+  </div>
+</footer>
+<script>
+{
+const P=[
+ {n:"Fundamentos de Software",t:["Python","Git","SQL","Terminal"]},
+ {n:"Como a IA funciona por dentro",t:["LLMs","Tokens","Janela de contexto","Embeddings","Alucinação"]},
+ {n:"APIs + prompts que funcionam",t:["Chamada de API para LLM (LangGraph → .invoke())","Saída estruturada (Pydantic)","ReAct (agente) e tool calling","Técnicas de prompting (ICL, ensembling etc.)"],
+  pj:{k:"Projeto 1",h:"Extrator inteligente de contratos",d:"Recebe o texto de um contrato e retorna um JSON estruturado com partes, datas, valores, obrigações e riscos."}},
+ {n:"RAG",t:["Indexação","Recuperação","Geração","Reranking e late-interaction","Busca híbrida","Agentic RAG","GraphRAG"],
+  pj:{k:"Projeto 2 · sugestão",h:"Assistente de perguntas sobre documentos",d:"Indexar uma base de documentos, responder com citações das fontes e comparar busca simples com busca híbrida + reranking."}},
+ {n:"Agentes I",t:["Loop agêntico","Grafo de estados","Tracing","Threads e checkpoints","Memória"]},
+ {n:"Agentes II",t:["MCP","A2A","Multi-agent","Guardrails","Human-in-the-loop"],
+  pj:{k:"Projeto 3",h:"Agente de atendimento e resolução de problemas",d:"Um agente consulta a base de conhecimento, verifica dados em ferramentas, executa ações e pede aprovação humana para operações sensíveis."}},
+ {n:"Evals",t:["LLM-as-judge","Red team","Golden datasets","RAGAS","Regressão e CI"],
+  pj:{k:"Projeto 4",h:"Benchmark do agente anterior",d:"Criar um dataset de casos reais, golden dataset, métricas de RAG, LLM-as-judge, testes adversariais/red team e testes de regressão automáticos."}},
+ {n:"Produção",t:["FastAPI","Docker","Cloud","CI/CD","Rate limiting, autenticação etc."],
+  pj:{k:"Projeto 5",h:"Colocar o agente em produção",d:"Transformar o projeto anterior em uma API FastAPI, containerizar com Docker, publicar em cloud, adicionar autenticação, rate limiting, logs e pipeline CI/CD."}}
+];
+const KEY="roadmap-ia-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ids=i=>[...P[i].t.map((_,j)=>`f${i}t${j}`),...(P[i].pj?[`f${i}p`]:[])];
+const route=document.getElementById("route"),list=document.getElementById("list");
+route.innerHTML=P.map((p,i)=>`<a class="st" href="#fase-${i}"><div class="dot" id="d${i}"><span>${i}</span></div><div class="sn">${p.n}</div>${p.pj?`<span class="proj">${p.pj.k.replace(" · sugestão","")}</span>`:""}</a>`).join("");
+const box=(id,txt)=>`<label><input type="checkbox" id="${id}"${S[id]?" checked":""}><span>${txt}</span></label>`;
+list.innerHTML=P.map((p,i)=>`<section class="ph" id="fase-${i}">
+  <div class="mk">${i}</div>
+  <div class="body">
+    <h2>${p.n}</h2>
+    <div class="tag" id="tg${i}">Fase ${i}</div>
+    <ul>${p.t.map((t,j)=>`<li>${box(`f${i}t${j}`,t)}</li>`).join("")}</ul>
+    ${p.pj?`<div class="pj"><b>${p.pj.k}</b><h3>${p.pj.h}</h3><p>${p.pj.d}</p>${box(`f${i}p`,"Projeto concluído")}</div>`:`<p class="empty">Sem projeto nesta fase: a base para tudo que vem depois.</p>`}
+  </div></section>`).join("");
+const upd=()=>{
+  let all=0,done=0;
+  P.forEach((p,i)=>{
+    const k=ids(i),d=k.filter(x=>S[x]).length,pc=Math.round(d/k.length*100);
+    all+=k.length;done+=d;
+    document.getElementById("d"+i).style.setProperty("--p",pc+"%");
+    document.getElementById("tg"+i).textContent=`Fase ${i} · ${d} de ${k.length} concluídos`;
+    document.getElementById("fase-"+i).classList.toggle("done",d===k.length);
+  });
+  const pc=Math.round(done/all*100);
+  document.getElementById("pnum").textContent=pc+"%";
+  document.getElementById("pbar").style.width=pc+"%";
+  document.getElementById("plab").textContent=`${done} de ${all} itens concluídos`;
+};
+list.addEventListener("change",e=>{if(e.target.type==="checkbox"){S[e.target.id]=e.target.checked;save();upd()}});
+document.getElementById("reset").addEventListener("click",()=>{S={};save();list.querySelectorAll("input").forEach(c=>c.checked=false);upd()});
+upd();
+}
+</script>
+</body>
+</html>
